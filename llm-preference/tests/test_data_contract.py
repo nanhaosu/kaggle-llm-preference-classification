@@ -38,3 +38,33 @@ def test_load_and_validate_training_csv_round_trips(tmp_path: Path) -> None:
     valid_frame().to_csv(path, index=False)
     loaded = load_and_validate_training_csv(path)
     pd.testing.assert_frame_equal(loaded, valid_frame())
+
+
+@pytest.mark.parametrize(
+    ("column", "value", "message"),
+    [
+        ("winner_model_a", 2, "binary"),
+        ("winner_model_b", -1, "binary"),
+    ],
+)
+def test_validate_training_frame_rejects_non_binary_labels(
+    column: str, value: int, message: str
+) -> None:
+    frame = valid_frame()
+    frame.loc[0, column] = value
+    with pytest.raises(ValueError, match=message):
+        validate_training_frame(frame)
+
+
+def test_validate_training_frame_rejects_non_one_hot_rows() -> None:
+    frame = valid_frame()
+    frame.loc[0, ["winner_model_a", "winner_model_b", "winner_tie"]] = 0
+    with pytest.raises(ValueError, match="sum to exactly 1"):
+        validate_training_frame(frame)
+
+
+def test_validate_training_frame_rejects_null_text() -> None:
+    frame = valid_frame()
+    frame.loc[0, "prompt"] = None
+    with pytest.raises(ValueError, match="prompt"):
+        validate_training_frame(frame)
