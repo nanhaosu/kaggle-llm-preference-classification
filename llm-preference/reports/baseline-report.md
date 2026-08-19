@@ -56,3 +56,20 @@ The close local/public scores support the grouped validation scheme, but one sub
 ## Next experiment
 
 Hold `C=0.2` fixed and change one new factor: either vocabulary size or a separate length/structure feature model. Do not combine both until their individual effects are measured.
+
+### Vocabulary-size ablation: 50,000 features
+
+The second controlled ablation kept `C=0.2`, the grouped fold, seed, tokenizer, and all preprocessing fixed. Only `max_features` changed from 100,000 to 50,000.
+
+| Metric | 100k features | 50k features | 50k minus 100k |
+|---|---:|---:|---:|
+| Train Log Loss | 0.9850 | 0.9915 | +0.0065 |
+| Validation Log Loss | 1.0820 | 1.0832 | +0.0012 |
+| Validation accuracy | 0.3829 | 0.3815 | -0.0014 |
+| Runtime | 205.879 s | 221.632 s | +15.753 s |
+
+Reducing the vocabulary did not improve grouped validation and did not reduce observed end-to-end runtime in this run. The 100,000-feature `C=0.2` configuration remains selected. Because the local metric did not improve, this ablation is not submitted to Kaggle.
+
+## Updated next experiment
+
+Keep the selected 100,000-feature `C=0.2` text model fixed. Build a separate, interpretable length/structure-only baseline so its standalone contribution is measured before considering an ensemble.
