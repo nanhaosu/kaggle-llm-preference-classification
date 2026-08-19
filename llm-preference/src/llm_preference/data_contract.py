@@ -16,6 +16,23 @@ PROVISIONAL_LABEL_COLUMNS = (
     "winner_model_b",
     "winner_tie",
 )
+OFFICIAL_TRAIN_COLUMNS = (
+    "id",
+    "model_a",
+    "model_b",
+    "prompt",
+    "response_a",
+    "response_b",
+    "winner_model_a",
+    "winner_model_b",
+    "winner_tie",
+)
+OFFICIAL_TEST_COLUMNS = (
+    "id",
+    "prompt",
+    "response_a",
+    "response_b",
+)
 
 
 def validate_training_frame(frame: pd.DataFrame) -> None:
@@ -40,3 +57,11 @@ def load_and_validate_training_csv(path: str | Path) -> pd.DataFrame:
     frame = pd.read_csv(path)
     validate_training_frame(frame)
     return frame
+
+
+def validate_official_training_frame(frame: pd.DataFrame) -> None:
+    """Validate the observed official training-file schema and labels."""
+    missing = sorted(set(OFFICIAL_TRAIN_COLUMNS) - set(frame.columns))
+    if missing:
+        raise ValueError(f"Missing official columns: {', '.join(missing)}")
+    validate_training_frame(frame)

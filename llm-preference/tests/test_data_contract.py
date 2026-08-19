@@ -5,6 +5,7 @@ import pytest
 
 from llm_preference.data_contract import (
     load_and_validate_training_csv,
+    validate_official_training_frame,
     validate_training_frame,
 )
 
@@ -68,3 +69,13 @@ def test_validate_training_frame_rejects_null_text() -> None:
     frame.loc[0, "prompt"] = None
     with pytest.raises(ValueError, match="prompt"):
         validate_training_frame(frame)
+
+
+def test_validate_official_training_frame_requires_model_columns() -> None:
+    with pytest.raises(ValueError, match="model_a, model_b"):
+        validate_official_training_frame(valid_frame())
+
+
+def test_validate_official_training_frame_accepts_official_shape() -> None:
+    frame = valid_frame().assign(model_a="alpha", model_b="beta")
+    validate_official_training_frame(frame)
