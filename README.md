@@ -9,4 +9,4 @@ This repository follows the approved [dual-track design](superpowers/specs/2026-
 
 Only the main-track bootstrap is active. The repository is being prepared without official competition data, so no EDA, model, submission, score, or ranking is claimed yet.
 
-See [`llm-preference/README.md`](llm-preference/README.md) for the active project workflow once it is created.
+See [`llm-preference/README.md`](llm-preference/README.md) for the active project workflow and current acceptance gate.
