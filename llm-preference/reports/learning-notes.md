@@ -18,3 +18,19 @@ Use one copy of the template below for each concept.
 - **Minimal example:** A synthetic row may contain `prompt`, `response_a`, and three one-hot label columns. The real CSV must still be inspected before the same names are used for EDA or modeling.
 - **Common mistake:** Treating a passing fixture test as evidence that the official schema has been verified.
 - **Acceptance question:** If all synthetic tests pass but the official CSV uses a single categorical target column, what must change before training?
+
+## 2026-08-19 — Why group by prompt
+
+- **Concept:** Related examples must not cross the training/validation boundary.
+- **Explanation in my own words:** If the same prompt appears on both sides, the model can benefit from wording it has already seen. That makes validation look better without proving that the model generalizes to new prompts.
+- **Minimal example:** Two comparisons share the same prompt but contain different model responses. Both comparisons must be assigned to the same split.
+- **Common mistake:** Using stratified random row splitting and checking only class balance.
+- **Acceptance question:** Why can a split have perfect class balance and still leak information?
+
+## 2026-08-19 — Multiclass Log Loss
+
+- **Concept:** Log Loss evaluates the full probability distribution, not only the winning class.
+- **Explanation in my own words:** A confident wrong prediction is penalized much more than an uncertain prediction. Therefore probabilities must be well ranked and reasonably calibrated.
+- **Minimal example:** With three classes, always predicting one third for each class gives Log Loss `ln(3)`, about 1.0986.
+- **Common mistake:** Selecting a model by accuracy even when the competition ranks submissions by Log Loss.
+- **Acceptance question:** Why is the TF-IDF model's 37.78% validation accuracy not enough to accept it when its Log Loss is 1.1391?

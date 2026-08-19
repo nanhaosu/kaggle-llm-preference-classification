@@ -1,0 +1,15 @@
+{
+  "fold": 0,
+  "max_features": 100000,
+  "n_splits": 5,
+  "prompt_overlap": 0,
+  "random_state": 42,
+  "runtime_seconds": 263.831,
+  "sample_size": null,
+  "train_accuracy": 0.8880455820629363,
+  "train_log_loss": 0.655666881337782,
+  "train_rows": 45983,
+  "validation_accuracy": 0.3778493126848791,
+  "validation_log_loss": 1.1391374134113743,
+  "validation_rows": 11494
+}

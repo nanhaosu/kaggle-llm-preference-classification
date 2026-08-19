@@ -2,9 +2,9 @@
 
 ## Status
 
-- Completed: repository skeleton and synthetic data-contract tests.
-- Blocked: official schema inspection, EDA, split design, baseline training, and submission require competition data access.
-- Planned: TF-IDF + Logistic Regression, Transformer baseline, and at least two trustworthiness analyses.
+- Completed: official schema inspection, data-quality checks, deterministic prompt-grouped split, and TF-IDF + Logistic Regression baseline.
+- Local result: validation Log Loss 1.1391; the traditional baseline overfits and is worse than uniform three-class probabilities.
+- Planned: controlled baseline ablation, Transformer baseline, and at least two trustworthiness analyses.
 
 No Kaggle submission, score, or ranking is claimed at this stage.
 
@@ -19,21 +19,28 @@ python -m venv .venv
 .venv\Scripts\python -m pytest -v
 ```
 
-The Codex sandbox used during bootstrap could not create a virtual environment. It ran the seven test cases with Codex's bundled Python 3.12 and project-local dependencies instead. Use the standard commands above in a normal local terminal.
+The Codex sandbox used during bootstrap could not create a virtual environment. It used Codex's bundled Python 3.12 and project-local ignored dependencies instead. Use the standard commands above in a normal local terminal.
 
 ## Data
 
-Place official files in `data/` without committing them. Before modeling, record:
+Official files are present locally in `data/` and ignored by Git. The aggregate inspection is recorded in [`reports/data-quality.md`](reports/data-quality.md).
 
 - original filenames and columns;
 - row counts and target representation;
 - missing values;
 - duplicate prompts, model combinations, and possible group relationships.
 
-## Provisional contract
+## Run the traditional baseline
 
-The current column contract exists only to test plumbing with synthetic data. It is not evidence of the current official competition schema. Replace or adapt it only after inspecting the official files.
+From the project directory after installing dependencies:
+
+```powershell
+python scripts/run_baseline.py --sample-size 2000 --max-features 20000
+python scripts/run_baseline.py
+```
+
+The first command is the required smoke run. The second runs the fixed full-data configuration. Generated split assignments, model artifacts, and submissions remain ignored by Git.
 
 ## Next acceptance gate
 
-The data-access milestone is complete only when the official files pass a documented schema inspection and no private data appears in Git status.
+The next gate is a controlled traditional-model ablation followed by a small Transformer training smoke test. No local submission file should be described as a Kaggle submission until it is actually uploaded and scored.
