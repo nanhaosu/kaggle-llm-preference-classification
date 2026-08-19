@@ -32,4 +32,11 @@ Features were standardized before fitting, so coefficient magnitudes are compara
 
 ## Submission decision
 
-The local improvement is large enough to justify a second Kaggle submission after the structure model is refit on all training rows and packaged in a competition Notebook. Do not submit the local three-row template file directly.
+The structure model was refit on all training rows and submitted through `02_structure_baseline_submission.ipynb`.
+
+- Public Log Loss: **1.07315**.
+- Rank snapshot: **135 / 213** (top 63.4%) on 2026-08-19.
+- Improvement over SUBMISSION-001: **0.00358** Log Loss and three rank positions.
+- Local grouped-validation Log Loss: 1.06971.
+
+The public improvement confirms useful structure signal, although it is smaller than the local advantage over TF-IDF. The next justified experiment is an offline probability blend using predictions from the same fixed validation fold; no blend should be submitted until it improves local Log Loss.
