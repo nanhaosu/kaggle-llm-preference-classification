@@ -42,3 +42,11 @@ Use one copy of the template below for each concept.
 - **Minimal example:** Changing only `C` from 2.0 to 0.2 reduced validation Log Loss from 1.1391 to 1.0820.
 - **Common mistake:** Changing `C`, vocabulary size, tokenizer, and split together, then not knowing which change caused the improvement.
 - **Acceptance question:** Why is worse training Log Loss compatible with a better model in this experiment?
+
+## 2026-08-19 — Length signal versus quality
+
+- **Concept:** A predictive feature can expose dataset bias without representing the intended concept of quality.
+- **Explanation in my own words:** Longer responses are more likely to win in this dataset, so length helps prediction. That does not prove that adding words makes an answer better; evaluators may reward detail, or length may correlate with other qualities.
+- **Minimal example:** The structure model uses no response words, yet reaches validation Log Loss 1.0697. Its strongest signed coefficient favors whichever response is longer in characters.
+- **Common mistake:** Interpreting a useful length coefficient as a causal rule that longer answers should always win.
+- **Acceptance question:** Why should we test position swapping and length subgroups before relying on this feature in a final model?

@@ -1,0 +1,33 @@
+{
+  "classifier_c": 1.0,
+  "feature_count": 16,
+  "feature_names": [
+    "prompt_message_count",
+    "prompt_char_count",
+    "prompt_word_count",
+    "response_a_message_count",
+    "response_a_char_count",
+    "response_a_word_count",
+    "response_b_message_count",
+    "response_b_char_count",
+    "response_b_word_count",
+    "char_diff_a_minus_b",
+    "abs_char_diff",
+    "char_ratio_a_to_b",
+    "word_diff_a_minus_b",
+    "abs_word_diff",
+    "word_ratio_a_to_b",
+    "total_response_chars"
+  ],
+  "fold": 0,
+  "n_splits": 5,
+  "prompt_overlap": 0,
+  "random_state": 42,
+  "runtime_seconds": 0.287,
+  "train_accuracy": 0.4448165626427158,
+  "train_log_loss": 1.0682122322689276,
+  "train_rows": 45983,
+  "validation_accuracy": 0.4473638420045241,
+  "validation_log_loss": 1.0697061918512145,
+  "validation_rows": 11494
+}
