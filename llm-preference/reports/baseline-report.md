@@ -25,7 +25,7 @@ Runtime was 263.831 seconds. No convergence warning was emitted. For reference, 
 
 ## Interpretation
 
-The direct word-level representation strongly overfits model-specific or sample-specific wording and does not generalize under prompt-grouped validation. This is a valid reproducible baseline and a useful negative result, but it is not a candidate final model. A local three-row `submission.csv` was generated only to verify schema and probability sums; it has not been uploaded to Kaggle and has no Kaggle score.
+The direct word-level representation strongly overfits model-specific or sample-specific wording and does not generalize under prompt-grouped validation. This is a valid reproducible baseline and a useful negative result, but it is not a candidate final model. Its local three-row `submission.csv` was used only to verify schema and was not uploaded; the later Kaggle result below comes from the regularized `C=0.2` Notebook refit.
 
 ## Next experiment
 
@@ -40,7 +40,18 @@ The first controlled ablation changed only Logistic Regression `C`, from `2.0` t
 | Train accuracy | 0.8880 | 0.6411 | -0.2469 |
 | Validation accuracy | 0.3778 | 0.3829 | +0.0051 |
 
-The stronger regularization reduced overfitting and moved validation Log Loss below the uniform baseline of about 1.0986. Runtime was 205.879 seconds, and no convergence warning was emitted. This becomes the current traditional-model baseline, but it still has no Kaggle score.
+The stronger regularization reduced overfitting and moved validation Log Loss below the uniform baseline of about 1.0986. Runtime was 205.879 seconds, and no convergence warning was emitted. This became the selected configuration for the first Kaggle submission.
+
+## First Kaggle submission
+
+The selected `C=0.2` configuration was refit on all 57,477 training rows in the Kaggle Notebook and submitted successfully.
+
+- Public Log Loss: **1.07673**.
+- Rank snapshot: **138 / 213** (top 64.8%).
+- Local grouped-validation Log Loss used for selection: 1.08199.
+- Difference, Kaggle minus local: -0.00526.
+
+The close local/public scores support the grouped validation scheme, but one submission is not enough to establish long-term correlation. This is a rolling leaderboard, so the rank and denominator are a dated snapshot from 2026-08-19.
 
 ## Next experiment
 

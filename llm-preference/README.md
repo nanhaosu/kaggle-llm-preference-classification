@@ -4,9 +4,10 @@
 
 - Completed: official schema inspection, data-quality checks, deterministic prompt-grouped split, and TF-IDF + Logistic Regression baseline.
 - Current local result: validation Log Loss 1.0820 with `C=0.2`, better than uniform three-class probabilities at approximately 1.0986.
+- First Kaggle result: Public Log Loss 1.07673, rank snapshot 138/213 on 2026-08-19.
 - Planned: one additional controlled traditional-model ablation, Transformer baseline, and at least two trustworthiness analyses.
 
-No Kaggle submission, score, or ranking is claimed at this stage.
+The recorded Kaggle score and rank are tied to `SUBMISSION-001` in the experiment log and may change as the rolling leaderboard updates.
 
 ## Environment
 
