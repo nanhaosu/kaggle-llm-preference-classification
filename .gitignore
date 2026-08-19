@@ -5,6 +5,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+.deps/
 
 # Notebooks and editors
 .ipynb_checkpoints/
