@@ -3,8 +3,8 @@
 ## Status
 
 - Completed: official schema inspection, data-quality checks, deterministic prompt-grouped split, and TF-IDF + Logistic Regression baseline.
-- Local result: validation Log Loss 1.1391; the traditional baseline overfits and is worse than uniform three-class probabilities.
-- Planned: controlled baseline ablation, Transformer baseline, and at least two trustworthiness analyses.
+- Current local result: validation Log Loss 1.0820 with `C=0.2`, better than uniform three-class probabilities at approximately 1.0986.
+- Planned: one additional controlled traditional-model ablation, Transformer baseline, and at least two trustworthiness analyses.
 
 No Kaggle submission, score, or ranking is claimed at this stage.
 
@@ -37,6 +37,7 @@ From the project directory after installing dependencies:
 ```powershell
 python scripts/run_baseline.py --sample-size 2000 --max-features 20000
 python scripts/run_baseline.py
+python scripts/run_baseline.py --regularization-c 0.2 --run-name regularization-c0p2
 ```
 
 The first command is the required smoke run. The second runs the fixed full-data configuration. Generated split assignments, model artifacts, and submissions remain ignored by Git.

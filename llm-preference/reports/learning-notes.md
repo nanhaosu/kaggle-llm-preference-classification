@@ -34,3 +34,11 @@ Use one copy of the template below for each concept.
 - **Minimal example:** With three classes, always predicting one third for each class gives Log Loss `ln(3)`, about 1.0986.
 - **Common mistake:** Selecting a model by accuracy even when the competition ranks submissions by Log Loss.
 - **Acceptance question:** Why is the TF-IDF model's 37.78% validation accuracy not enough to accept it when its Log Loss is 1.1391?
+
+## 2026-08-19 — Regularization as a controlled ablation
+
+- **Concept:** Lower Logistic Regression `C` means stronger regularization and smaller fitted coefficients.
+- **Explanation in my own words:** Stronger regularization prevents the classifier from becoming too confident about sparse words that may only describe the training set. Here it worsened the training score but improved unseen-prompt Log Loss.
+- **Minimal example:** Changing only `C` from 2.0 to 0.2 reduced validation Log Loss from 1.1391 to 1.0820.
+- **Common mistake:** Changing `C`, vocabulary size, tokenizer, and split together, then not knowing which change caused the improvement.
+- **Acceptance question:** Why is worse training Log Loss compatible with a better model in this experiment?

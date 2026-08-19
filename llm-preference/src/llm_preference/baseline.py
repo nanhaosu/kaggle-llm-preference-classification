@@ -10,7 +10,10 @@ from sklearn.pipeline import Pipeline
 LABEL_COLUMNS = ["winner_model_a", "winner_model_b", "winner_tie"]
 
 
-def build_pipeline(max_features: int = 100_000) -> Pipeline:
+def build_pipeline(
+    max_features: int = 100_000,
+    regularization_c: float = 2.0,
+) -> Pipeline:
     """Build the fixed TF-IDF and multinomial logistic baseline."""
     return Pipeline(
         [
@@ -28,7 +31,7 @@ def build_pipeline(max_features: int = 100_000) -> Pipeline:
                 "classifier",
                 LogisticRegression(
                     solver="saga",
-                    C=2.0,
+                    C=regularization_c,
                     max_iter=300,
                     random_state=42,
                 ),

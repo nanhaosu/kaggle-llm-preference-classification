@@ -29,4 +29,19 @@ The direct word-level representation strongly overfits model-specific or sample-
 
 ## Next experiment
 
-Before Transformer training, test a smaller regularized representation as a controlled ablation: reduce vocabulary size and `C`, or isolate length/structure features. Change one principal factor per run and retain the same split.
+### Regularization ablation: `C=0.2`
+
+The first controlled ablation changed only Logistic Regression `C`, from `2.0` to `0.2`. Data, fold, random seed, text representation, vocabulary limit, and all other settings remained fixed.
+
+| Metric | C=2.0 | C=0.2 | Change |
+|---|---:|---:|---:|
+| Train Log Loss | 0.6557 | 0.9850 | +0.3293 |
+| Validation Log Loss | 1.1391 | 1.0820 | -0.0571 |
+| Train accuracy | 0.8880 | 0.6411 | -0.2469 |
+| Validation accuracy | 0.3778 | 0.3829 | +0.0051 |
+
+The stronger regularization reduced overfitting and moved validation Log Loss below the uniform baseline of about 1.0986. Runtime was 205.879 seconds, and no convergence warning was emitted. This becomes the current traditional-model baseline, but it still has no Kaggle score.
+
+## Next experiment
+
+Hold `C=0.2` fixed and change one new factor: either vocabulary size or a separate length/structure feature model. Do not combine both until their individual effects are measured.

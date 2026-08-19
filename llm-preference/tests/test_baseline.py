@@ -48,3 +48,14 @@ def test_make_submission_uses_required_columns() -> None:
     submission = make_submission(pd.Series([10, 11]), probabilities)
     assert submission.columns.tolist() == ["id", *LABEL_COLUMNS]
     np.testing.assert_allclose(submission[LABEL_COLUMNS].sum(axis=1), 1.0)
+
+
+def test_lower_c_reduces_fitted_coefficient_norm() -> None:
+    texts, labels = training_example()
+    weaker = build_pipeline(max_features=100, regularization_c=2.0)
+    stronger = build_pipeline(max_features=100, regularization_c=0.2)
+    weaker.fit(texts, labels)
+    stronger.fit(texts, labels)
+    weaker_norm = np.linalg.norm(weaker.named_steps["classifier"].coef_)
+    stronger_norm = np.linalg.norm(stronger.named_steps["classifier"].coef_)
+    assert stronger_norm < weaker_norm

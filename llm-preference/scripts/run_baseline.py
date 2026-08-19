@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -30,11 +31,17 @@ def parse_args() -> argparse.Namespace:
         help="Deterministically sample this many training rows before splitting",
     )
     parser.add_argument("--max-features", type=int, default=100_000)
+    parser.add_argument("--regularization-c", type=float, default=2.0)
+    parser.add_argument("--run-name", default="baseline")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    if args.regularization_c <= 0:
+        raise ValueError("regularization-c must be positive")
+    if re.fullmatch(r"[a-z0-9-]+", args.run_name) is None:
+        raise ValueError("run-name may contain only lowercase letters, digits, and hyphens")
     data_dir = PROJECT_ROOT / "data"
     train_frame = pd.read_csv(data_dir / "train.csv")
     test_frame = pd.read_csv(data_dir / "test.csv")
@@ -48,7 +55,10 @@ def main() -> None:
     train_index, valid_index = make_grouped_holdout(train_frame)
     combined_text = combine_text_fields(train_frame)
     targets = train_frame[LABEL_COLUMNS].idxmax(axis=1)
-    pipeline = build_pipeline(max_features=args.max_features)
+    pipeline = build_pipeline(
+        max_features=args.max_features,
+        regularization_c=args.regularization_c,
+    )
     metrics = evaluate_pipeline(
         pipeline,
         combined_text.iloc[train_index],
@@ -60,6 +70,7 @@ def main() -> None:
         {
             "sample_size": args.sample_size,
             "max_features": args.max_features,
+            "regularization_c": args.regularization_c,
             "random_state": 42,
             "fold": 0,
             "n_splits": 5,
@@ -83,15 +94,20 @@ def main() -> None:
     split_frame.iloc[valid_index, split_frame.columns.get_loc("split")] = "validation"
     split_frame.to_csv(processed_dir / "split_assignments.csv", index=False)
 
-    with (report_dir / "baseline-metrics.json").open("w", encoding="utf-8") as handle:
+    metrics_path = report_dir / f"{args.run_name}-metrics.json"
+    model_path = model_dir / f"{args.run_name}.joblib"
+    submission_path = submission_dir / f"{args.run_name}-submission.csv"
+    with metrics_path.open("w", encoding="utf-8") as handle:
         json.dump(metrics, handle, indent=2, sort_keys=True)
-    joblib.dump(pipeline, model_dir / "tfidf-logistic.joblib")
+    joblib.dump(pipeline, model_path)
 
     test_probabilities = predict_probabilities(pipeline, combine_text_fields(test_frame))
     submission = make_submission(test_frame["id"], test_probabilities)
-    submission.to_csv(submission_dir / "submission.csv", index=False)
+    submission.to_csv(submission_path, index=False)
     print(json.dumps(metrics, indent=2, sort_keys=True))
-    print(f"submission={submission_dir / 'submission.csv'}")
+    print(f"metrics={metrics_path}")
+    print(f"model={model_path}")
+    print(f"submission={submission_path}")
 
 
 if __name__ == "__main__":
