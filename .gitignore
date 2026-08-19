@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Secrets
+.env
+kaggle.json
+
+# Competition data and generated artifacts
+llm-preference/data/*
+!llm-preference/data/README.md
+llm-preference/models/
+llm-preference/submissions/
+*.safetensors
+*.bin
