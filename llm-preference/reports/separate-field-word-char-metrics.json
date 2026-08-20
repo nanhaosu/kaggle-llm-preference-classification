@@ -1,0 +1,38 @@
+{
+  "best_blend_validation_log_loss": 1.0371672590284147,
+  "best_structure_weight": 0.4,
+  "char_max_features": [
+    20000,
+    40000,
+    40000
+  ],
+  "char_ngram_range": [
+    3,
+    5
+  ],
+  "fold": 0,
+  "min_df": 3,
+  "model_name": "separate-field-word-char",
+  "n_splits": 5,
+  "random_state": 42,
+  "regularization_c": 0.2,
+  "runtime_seconds": 2026.974,
+  "sample_size": null,
+  "target_reached": false,
+  "target_validation_log_loss": 1.02,
+  "train_accuracy": 0.8042972402844529,
+  "train_log_loss": 0.7248001824892786,
+  "train_rows": 45983,
+  "validation_accuracy": 0.455281016182356,
+  "validation_log_loss": 1.0504897018657662,
+  "validation_rows": 11494,
+  "word_max_features": [
+    20000,
+    40000,
+    40000
+  ],
+  "word_ngram_range": [
+    1,
+    2
+  ]
+}

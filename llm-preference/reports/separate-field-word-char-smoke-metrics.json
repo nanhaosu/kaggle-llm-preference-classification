@@ -1,0 +1,34 @@
+{
+  "char_max_features": [
+    20000,
+    40000,
+    40000
+  ],
+  "char_ngram_range": [
+    3,
+    5
+  ],
+  "fold": 0,
+  "min_df": 3,
+  "model_name": "separate-field-word-char",
+  "n_splits": 5,
+  "random_state": 42,
+  "regularization_c": 0.2,
+  "runtime_seconds": 35.671,
+  "sample_size": 2000,
+  "train_accuracy": 0.993125,
+  "train_log_loss": 0.648004170039073,
+  "train_rows": 1600,
+  "validation_accuracy": 0.39,
+  "validation_log_loss": 1.0827129289399664,
+  "validation_rows": 400,
+  "word_max_features": [
+    20000,
+    40000,
+    40000
+  ],
+  "word_ngram_range": [
+    1,
+    2
+  ]
+}

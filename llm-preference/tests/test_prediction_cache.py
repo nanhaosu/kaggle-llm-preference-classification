@@ -45,6 +45,15 @@ def test_round_trip_safely_loads_object_dtype_string_targets(tmp_path) -> None:
     assert loaded.targets.tolist() == ["winner_model_a", "winner_tie"]
 
 
+def test_save_accepts_float32_softmax_rounding(tmp_path) -> None:
+    cache = example_cache()
+    cache.probabilities = np.array(
+        [[0.7, 0.2, 0.10000012], [0.1, 0.3, 0.6]], dtype=np.float32
+    )
+
+    save_prediction_cache(tmp_path / "float32.npz", cache)
+
+
 @pytest.mark.parametrize(
     "probabilities",
     [

@@ -1,0 +1,9 @@
+{
+  "best_calibrated_sparse_validation_log_loss": 1.0366774212575645,
+  "best_calibrated_sparse_weight": 0.9,
+  "best_sparse_temperature": 0.9,
+  "best_validation_log_loss": 1.0353447996131153,
+  "target_reached": false,
+  "target_validation_log_loss": 1.02,
+  "validation_rows": 11494
+}

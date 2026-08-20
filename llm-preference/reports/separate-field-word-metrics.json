@@ -1,0 +1,29 @@
+{
+  "best_blend_validation_log_loss": 1.0439670267523062,
+  "best_structure_weight": 0.3,
+  "fold": 0,
+  "max_features": {
+    "prompt": 20000,
+    "response_a": 40000,
+    "response_b": 40000
+  },
+  "min_df": 3,
+  "model_name": "separate-field-word",
+  "n_splits": 5,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "prompt_overlap": 0,
+  "random_state": 42,
+  "regularization_c": 0.2,
+  "runtime_seconds": 86.541,
+  "target_reached": false,
+  "target_validation_log_loss": 1.02,
+  "train_accuracy": 0.7446665071874389,
+  "train_log_loss": 0.8304613661583433,
+  "train_rows": 45983,
+  "validation_accuracy": 0.44658082477814515,
+  "validation_log_loss": 1.0503788272642642,
+  "validation_rows": 11494
+}

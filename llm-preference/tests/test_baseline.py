@@ -6,6 +6,8 @@ from llm_preference.baseline import (
     build_pipeline,
     evaluate_pipeline,
     make_submission,
+    predict_probabilities,
+    predict_probabilities_batched,
 )
 
 
@@ -59,3 +61,14 @@ def test_lower_c_reduces_fitted_coefficient_norm() -> None:
     weaker_norm = np.linalg.norm(weaker.named_steps["classifier"].coef_)
     stronger_norm = np.linalg.norm(stronger.named_steps["classifier"].coef_)
     assert stronger_norm < weaker_norm
+
+
+def test_batched_probabilities_match_single_pass_predictions() -> None:
+    texts, labels = training_example()
+    pipeline = build_pipeline(max_features=100)
+    pipeline.fit(texts, labels)
+
+    expected = predict_probabilities(pipeline, texts)
+    actual = predict_probabilities_batched(pipeline, texts, batch_size=5)
+
+    np.testing.assert_allclose(actual, expected)

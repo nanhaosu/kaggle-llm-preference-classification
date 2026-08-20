@@ -35,7 +35,7 @@ def _validate(cache: PredictionCache) -> None:
         raise ValueError("Prediction probabilities must have shape (rows, 3)")
     if not np.isfinite(probabilities).all() or (probabilities < 0).any():
         raise ValueError("Prediction probabilities must be finite and nonnegative")
-    if not np.allclose(probabilities.sum(axis=1), 1.0, rtol=0.0, atol=1e-8):
+    if not np.allclose(probabilities.sum(axis=1), 1.0, rtol=0.0, atol=1e-6):
         raise ValueError("Prediction probability rows must sum to one")
 
 

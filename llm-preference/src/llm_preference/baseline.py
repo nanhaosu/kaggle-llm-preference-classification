@@ -47,6 +47,22 @@ def predict_probabilities(pipeline: Pipeline, texts: list[str] | pd.Series) -> n
     return raw[:, [classes.index(label) for label in LABEL_COLUMNS]]
 
 
+def predict_probabilities_batched(
+    pipeline: Pipeline,
+    inputs,
+    batch_size: int = 2_000,
+) -> np.ndarray:
+    """Predict in bounded batches while preserving row and class order."""
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    batches = []
+    for start in range(0, len(inputs), batch_size):
+        stop = min(start + batch_size, len(inputs))
+        batch = inputs.iloc[start:stop] if hasattr(inputs, "iloc") else inputs[start:stop]
+        batches.append(predict_probabilities(pipeline, batch))
+    return np.vstack(batches)
+
+
 def evaluate_pipeline(
     pipeline: Pipeline,
     train_text: list[str] | pd.Series,

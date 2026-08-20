@@ -1,0 +1,20 @@
+{
+  "batch_size": 1,
+  "fp16": true,
+  "gradient_accumulation": 16,
+  "gradient_checkpointing": true,
+  "learning_rate": 2e-05,
+  "max_length": 384,
+  "max_train_steps": null,
+  "model_name": "microsoft/deberta-v3-small",
+  "model_revision": "a36c739020e01763fe789b4b85e2df55d6180012",
+  "observed_train_batch_loss": 1.1008631767332553,
+  "optimizer_steps": 100,
+  "peak_gpu_memory_mb": 2733.7,
+  "runtime_seconds": 550.637,
+  "sample_size": 2000,
+  "train_batches_completed": 1600,
+  "validation_accuracy": 0.355,
+  "validation_log_loss": 1.0934125185012817,
+  "validation_rows": 400
+}
