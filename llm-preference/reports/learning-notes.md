@@ -50,3 +50,11 @@ Use one copy of the template below for each concept.
 - **Minimal example:** The structure model uses no response words, yet reaches validation Log Loss 1.0697. Its strongest signed coefficient favors whichever response is longer in characters.
 - **Common mistake:** Interpreting a useful length coefficient as a causal rule that longer answers should always win.
 - **Acceptance question:** Why should we test position swapping and length subgroups before relying on this feature in a final model?
+
+## 2026-08-20 — Probability blending
+
+- **Concept:** Models can be useful together when their errors differ, even if one model is weaker by itself.
+- **Explanation in my own words:** Averaging class probabilities reduces loss only when the models contribute complementary information. Here lexical TF-IDF improved the stronger structure model when given 30% weight.
+- **Minimal example:** Structure-only scored 1.069706, while `0.3 × text + 0.7 × structure` scored 1.062786 on the exact same validation rows.
+- **Common mistake:** Blending submissions whose row order or class-column order has not been checked, producing valid-looking but incorrect probabilities.
+- **Acceptance question:** Why must blend weights 0 and 1 reproduce the original model losses before trusting the intermediate weights?

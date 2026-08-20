@@ -5,9 +5,10 @@
 - Completed: official schema inspection, data-quality checks, deterministic prompt-grouped split, and TF-IDF + Logistic Regression baseline.
 - Current local result: validation Log Loss 1.0820 with `C=0.2`, better than uniform three-class probabilities at approximately 1.0986.
 - Best standalone local result: structure-only validation Log Loss 1.0697 using 16 interpretable numeric features.
+- Best local result: fixed probability blend validation Log Loss 1.062786 (30% TF-IDF, 70% structure); the `<1.02` gate is not yet reached.
 - First Kaggle result: Public Log Loss 1.07673, rank snapshot 138/213 on 2026-08-19.
 - Best Kaggle result: structure-only Public Log Loss 1.07315, rank snapshot 135/213 on 2026-08-19.
-- Planned: one additional controlled traditional-model ablation, Transformer baseline, and at least two trustworthiness analyses.
+- In progress: separate-field sparse text modeling, followed by a small Transformer only if the local gate remains unmet.
 
 The recorded Kaggle score and rank are tied to `SUBMISSION-001` in the experiment log and may change as the rolling leaderboard updates.
 
@@ -47,4 +48,4 @@ The first command is the required smoke run. The second runs the fixed full-data
 
 ## Next acceptance gate
 
-The next gate is a controlled traditional-model ablation followed by a small Transformer training smoke test. No local submission file should be described as a Kaggle submission until it is actually uploaded and scored.
+The next gate is a separate-field sparse text model on the unchanged grouped split. No new Kaggle submission is considered until validation Log Loss is below 1.02.
